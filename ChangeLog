@@ -1,5 +1,9 @@
 2026-12-30  Griswold & Hamilton
 
+	* KALAVINKA_DESIGN.md: New file.  Design, written after the build.
+
+2026-12-30  Griswold & Hamilton
+
 	* Version 0.2.0.
 	* Rename Lyrebird to Kalavinka throughout: package, command, project
 	number (GH-KALAVINKA-001), stems folder and backup names.
