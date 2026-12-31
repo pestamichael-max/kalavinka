@@ -1,5 +1,11 @@
 2026-12-30  Griswold & Hamilton
 
+	* LICENSE, NOTICE: License under AGPL-3.0; commercial licences offered.
+	* README.md: Alpha notice and licence.
+	* .github/workflows/check.yml: New file.  Automatic tests.
+
+2026-12-30  Griswold & Hamilton
+
 	* KALAVINKA_DESIGN.md: New file.  Design, written after the build.
 
 2026-12-30  Griswold & Hamilton

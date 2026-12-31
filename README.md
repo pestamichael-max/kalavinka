@@ -2,6 +2,9 @@
 
 *The vocal-synthesis transport layer: rendered stems from any engine, into Ableton Live, one track per layer, at the right bar.*
 
+> **Alpha.** Not yet tested with Ableton Live itself. Work on a copy of your set, and
+> follow the verification steps below first.
+
 ## The problem it solves
 
 Live has no ARA and no headless scripting; UTAU, OpenUtau and VOICEPEAK have no plugin form at all. The honest architecture is therefore **stems, not plugins**: every engine renders to disk, and something carries those files into the set — on their own tracks, at their cue, inheriting the routing you want for vocals. Kalavinka is that something. It edits the `.als` directly (gzip-wrapped XML) with Live closed.
@@ -55,7 +58,7 @@ python -m kalavinka.cli inspect  "My Song.als"            # dump the KALAVINKA t
 This draft was written without a Live installation. The XML mechanics are unit-tested against a synthetic set that reproduces the element paths the injector touches; whether those paths match Live 12 exactly is the open question. Close it thus:
 
 1. New empty set. Add the `KALAVINKA` track per the convention above. Save as `probe.als`.
-2. `python -m kalavinka.cli inspect probe.als -o probe-track.xml` — send that file to the build session; it is the ground truth for the injector's assumptions, listed under **Known unknowns** in `kalavinka/als.py`.
+2. `python -m kalavinka.cli inspect probe.als -o probe-track.xml` — keep that file; it is the ground truth for the injector's assumptions, listed under **Known unknowns** in `kalavinka/als.py`.
 3. Make a manifest with one `generic` layer pointing at any short WAV, `cue = "5.1.1"`. `sync` it into `probe.als`.
 4. Open `probe.als` in Live. Pass criteria: the set opens without a dialogue; a track named after the layer exists after `KALAVINKA` and before the returns, coloured as specified, with the template's routing; the clip sits at bar 5, unwarped, at the stem's true length; no "missing sample" prompt; volume automation on the new track does not move the template's fader (the pointee-remap test).
 5. Re-run `sync`; confirm no second track appears.
@@ -83,3 +86,9 @@ Thirteen tests: manifest arithmetic (including 6/8), glob-newest collection, ffm
 * Synthesizer V Studio manual, *Exporting audio*; Dreamtonics release notes on ARA (Pro Tools only).
 * VOICEPEAK manual, *Command line usage*.
 * ffmpeg filter documentation: `atrim`, `adelay`, `volume`, `aresample` (soxr), `aformat`.
+
+## Licence
+
+**The music you make with Kalavinka is yours, including music you sell.** You do not need a commercial licence for that.
+
+Licensed under AGPL-3.0; see [LICENSE](LICENSE). Commercial licences are available from Griswold & Hamilton Technologies LLC.
