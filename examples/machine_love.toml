@@ -1,0 +1,77 @@
+# Kalavinka manifest — GH-KALAVINKA-001
+# One document per song.  Transport only: engines, sources, cues.
+# Tuning (flags, vocal modes, pitch) lives in the engine project files.
+#
+# Structure modelled on Jamie Paige's "Machine Love": UTAU Teto for the
+# lo-fi opening, SynthV Teto from the modern chorus, both stacked in the
+# final chorus, and a spoken VOICEPEAK line as a bridge device.
+
+[song]
+title     = "Machine Love"
+tempo_bpm = 176.0
+time_sig  = [4, 4]
+
+[audio]
+sample_rate = 48000
+bit_depth   = 24
+channels    = 2
+
+# --- OG engine -------------------------------------------------------------
+
+[[layer]]
+name   = "Teto UTAU — verse"
+engine = "utau"
+# UTAU overwrites the same path each render; hashing keeps versions apart.
+source = "C:/Render/utau/machine_love_verse.wav"
+cue    = "1.1.1"
+# The UST's leading rest was deleted by the tuner; the first note falls on
+# bar 3, so pad two bars of silence: 2 bars × 4 beats × 60/176 s.
+lead_in_seconds = -2.7273
+gain_db = -4.0          # stock resampler output runs hot
+color   = 12
+
+# --- modern engines --------------------------------------------------------
+
+[[layer]]
+name   = "Teto SV2 — chorus lead"
+engine = "synthv"
+source = "C:/Render/synthv/machine_love_chorus_lead_*.wav"   # newest wins
+cue    = "1.1.1"        # SV exports from bar 1
+color  = 20
+
+[[layer]]
+name   = "Teto SV2 — chorus low double"
+engine = "synthv"
+source = "C:/Render/synthv/machine_love_chorus_low_*.wav"
+cue    = "1.1.1"
+gain_db = -6.0
+color  = 21
+
+[[layer]]
+name   = "Teto SV1 — chorus breathy top"
+engine = "synthv"
+source = "C:/Render/synthv1/machine_love_chorus_top_*.wav"
+cue    = "1.1.1"
+gain_db = -9.0
+color  = 22
+
+# --- stacked OG under modern (the Machine Love trick) ---------------------
+
+[[layer]]
+name   = "Teto UTAU — final chorus grit"
+engine = "openutau"
+source = "C:/Render/openutau/machine_love_final_chorus.wav"
+cue    = "1.1.1"
+gain_db = -8.0
+color   = 13
+
+# --- speech ------------------------------------------------------------------
+
+[[layer]]
+name   = "Teto VOICEPEAK — bridge line"
+engine = "voicepeak"
+# voicepeak -s "..." -n "Kasane Teto" -o C:/Render/voicepeak/bridge.wav
+source = "C:/Render/voicepeak/bridge.wav"
+cue    = "41.1.1"       # speech has no timeline; the cue is its placement
+lead_in_seconds = 0.12  # shave VOICEPEAK's leading pause
+color  = 40

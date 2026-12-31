@@ -1,0 +1,13 @@
+[project]
+name = "kalavinka"
+version = "0.2.0"
+description = "GH-KALAVINKA-001 — vocal-synthesis transport layer into Ableton Live"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+kalavinka = "kalavinka.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
